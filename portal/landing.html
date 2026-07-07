@@ -3,271 +3,285 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deck Engine — производственная система брендовых презентаций</title>
+<title>deck engine — производственная система брендовых презентаций · hosq</title>
 <meta name="description" content="Установка производственной системы презентаций внутри культурной организации: ваш бренд, ваша фактура, ваши люди. Дек за час, а не за две недели.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Cera Pro';src:url('/portal/fonts/CeraPro-Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Cera Pro';src:url('/portal/fonts/CeraPro-Medium.woff') format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Cera Pro';src:url('/portal/fonts/CeraPro-Bold.woff') format('woff');font-weight:700;font-display:swap}
 :root{
-  --obsidian:#09090b; --graphite:#18181b; --slate:#27272a; --iron:#3f3f46;
-  --steel:#52525b; --fog:#71717a; --ash:#a1a1aa; --mist:#d4d4d8;
-  --cloud:#ececee; --paper:#f4f4f5; --snow:#ffffff;
-  --ember:#ff5a00;
-  --display:'Unbounded', sans-serif;
-  --sans:'Manrope', sans-serif;
-  --mono:'JetBrains Mono', monospace;
-  --max:1200px;
+  --coral:#FF6F55; --violet:#C47CF1; --green:#14B672; --greenDark:#0A7A4B;
+  --blue:#56A4CB; --pink:#E770C3; --ink:#231F20; --muted:#6B6566;
+  --hairline:#D9CFC3; --blush:#E8DCD4; --zebra:#FAF6F0; --cream:#EBE2D6;
+  --sans:'Cera Pro','DM Sans','Inter',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--graphite);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px}
 a{color:inherit}
-::selection{background:var(--ember);color:#fff}
+::selection{background:var(--coral);color:#fff}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 
-/* ── nav ── */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--cloud)}
-.nav-in{max-width:var(--max);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.02em;text-decoration:none;color:var(--obsidian);display:flex;align-items:center;gap:10px}
-.logo .dot{width:10px;height:10px;border-radius:3px;background:var(--ember);display:inline-block}
-.nav-links{display:flex;gap:2px;align-items:center}
-.nav-links a{font-size:14px;font-weight:500;color:var(--iron);text-decoration:none;padding:8px 14px;border-radius:10000px;transition:.15s}
-.nav-links a:hover{background:var(--paper);color:var(--obsidian)}
-.nav-cta{display:flex;gap:8px;align-items:center}
-.btn{font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.15s;border:none}
-.btn-dark{background:var(--obsidian);color:#fff;border-radius:10000px;padding:11px 22px;border:1.5px solid #2c2e34;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-.btn-dark:hover{background:var(--slate)}
-.btn-ghost{background:#fff;color:var(--iron);border:1px solid var(--mist);border-radius:10000px;padding:10px 20px}
-.btn-ghost:hover{border-color:var(--iron);color:var(--obsidian)}
-.btn-ember{background:var(--ember);color:#fff;border-radius:14px;padding:14px 28px;font-size:15px;font-weight:700}
-.btn-ember:hover{background:#e64f00}
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--hairline)}
+.hd{max-width:1200px;margin:0 auto;padding:16px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:22px;display:block}
+.brand .pname{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand .div{width:1px;height:18px;background:var(--hairline)}
+.hnav{display:flex;gap:4px;align-items:center}
+.hnav a{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px;transition:color .15s}
+.hnav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:all .15s;border:none}
+.pill-ink{background:var(--ink);color:var(--cream);padding:10px 22px}
+.pill-ink:hover{background:var(--coral);color:#fff}
+.pill-white{background:#fff;color:var(--ink);border:1px solid var(--hairline);padding:9px 21px}
+.pill-white:hover{border-color:var(--coral);color:var(--coral)}
+.pill-coral{background:var(--coral);color:#fff;padding:14px 30px;font-size:18px;font-weight:700}
+.pill-coral:hover{background:var(--ink);color:var(--cream)}
 
-/* ── hero ── */
-.hero{padding:96px 0 56px}
-.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--ember);border-radius:12px;padding:5px 12px;margin-bottom:28px}
-h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,6.4vw,84px);line-height:1.04;letter-spacing:-.01em;color:var(--obsidian);max-width:1050px}
-h1 .mute{color:var(--ash)}
-.hero-row{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;margin-top:44px;align-items:end}
-.hero-copy{font-size:18px;line-height:1.55;color:var(--iron);max-width:560px}
-.hero-copy b{color:var(--obsidian)}
-.hero-act{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.hero-act .sub{font-size:13px;color:var(--fog)}
-.stats{display:flex;gap:56px;flex-wrap:wrap;margin-top:64px;padding-top:32px;border-top:1px solid var(--cloud)}
-.stat .n{font-family:var(--display);font-weight:700;font-size:44px;color:var(--obsidian);line-height:1}
-.stat .d{font-size:13px;color:var(--steel);margin-top:8px;max-width:150px}
+/* hero */
+.hero{padding:112px 0 64px}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+h1.display{font-weight:700;font-size:clamp(44px,6.5vw,88px);line-height:1.02;letter-spacing:-.02em;max-width:1000px}
+h1.display .c{color:var(--coral)}
+.hero-sub{font-size:18px;color:var(--muted);max-width:620px;margin-top:28px}
+.hero-sub b{color:var(--ink);font-weight:700}
+.hero-cta{display:flex;gap:12px;align-items:center;margin-top:40px;flex-wrap:wrap}
+.hero-note{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:72px;padding-top:40px;border-top:1px solid var(--hairline)}
+.stat .n{font-weight:700;font-size:64px;line-height:1;color:var(--coral)}
+.stat .n small{font-size:22px;color:var(--muted);font-weight:400}
+.stat:nth-child(2) .n{color:var(--ink)}
+.stat:nth-child(3) .n{color:var(--violet)}
+.stat:nth-child(4) .n{color:var(--ink)}
+.stat .d{font-size:14px;color:var(--muted);margin-top:10px;max-width:180px;line-height:1.5}
 
-/* ── photo band ── */
-.photo-band{max-width:var(--max);margin:40px auto;padding:0 24px}
-.photo-band .ph{width:100%;height:440px;object-fit:cover;border-radius:48px;display:block;filter:grayscale(1) contrast(1.05)}
-.ph-cap{font-family:var(--mono);font-size:12px;color:var(--ash);margin-top:12px;letter-spacing:.04em}
-
-/* ── sections ── */
+/* sections */
 section{padding:80px 0}
-.kicker{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--fog);margin-bottom:18px}
-h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,44px);line-height:1.16;color:var(--obsidian);max-width:760px;margin-bottom:20px}
-.lead{font-size:17px;color:var(--iron);max-width:640px;margin-bottom:44px}
+h2{font-weight:700;font-size:clamp(30px,3.4vw,44px);line-height:1.12;letter-spacing:-.01em;max-width:760px;margin-bottom:16px}
+.lead{font-size:17px;color:var(--muted);max-width:620px;margin-bottom:48px}
 
-/* pillars */
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.cat-card{background:#fff;border:1px solid var(--cloud);border-radius:36px;overflow:hidden;display:flex;flex-direction:column}
-.cat-visual{height:210px;background:var(--slate);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.mini-deck{width:72%;aspect-ratio:16/9;background:#fff;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 24px 48px rgba(0,0,0,.35);transform:rotate(-2deg)}
-.mini-deck.r{transform:rotate(2deg)}
-.mini-deck .bar{height:9px;border-radius:5px;background:var(--obsidian)}
-.mini-deck .bar.b2{width:70%;background:var(--ember)}
-.mini-deck .bar.b3{width:85%;background:var(--mist)}
-.mini-deck .bar.b4{width:55%;background:var(--mist)}
-.mini-deck .foot{margin-top:auto;display:flex;justify-content:space-between}
-.mini-deck .chip{width:34%;height:7px;border-radius:4px;background:var(--cloud)}
-.cat-visual .tag{position:absolute;top:16px;left:16px;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:3px 10px;letter-spacing:.06em}
-.cat-body{padding:26px 28px 30px}
-.cat-body h3{font-family:var(--display);font-weight:600;font-size:19px;color:var(--obsidian);margin-bottom:10px}
-.cat-body p{font-size:14.5px;color:var(--steel);line-height:1.55}
+/* pillars — white cards with accent stripes */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pillar{background:#fff;border-radius:16px;padding:32px;border-left:4px solid var(--coral)}
+.pillar.v{border-left-color:var(--violet)}
+.pillar.g{border-left-color:var(--greenDark)}
+.pillar .circ{height:36px;width:36px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.pillar h3{font-weight:700;font-size:20px;margin-bottom:10px}
+.pillar p{font-size:15px;color:var(--muted);line-height:1.6}
 
-/* dark program block */
-.dark-block{background:var(--graphite);border-radius:36px;padding:56px;color:#fff}
-.dark-block .kicker{color:var(--ash)}
-.dark-block h2{color:#fff}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}
-.stepd .num{font-family:var(--mono);font-size:12px;color:var(--ember);letter-spacing:.08em;margin-bottom:12px}
-.stepd h4{font-family:var(--display);font-weight:600;font-size:16px;margin-bottom:10px;line-height:1.3}
-.stepd p{font-size:13.5px;color:var(--ash);line-height:1.55}
-.stepd .arrow{color:var(--ember);margin-right:6px}
+/* program — white card, hairline rows, indicator circles */
+.program-card{background:#fff;border-radius:16px;padding:8px 32px}
+.step{display:grid;grid-template-columns:56px 220px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--hairline);align-items:start}
+.step:last-child{border-bottom:none}
+.step .circ{height:36px;width:36px;border-radius:999px;background:var(--coral);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step:first-child .circ{background:var(--ink);color:var(--cream)}
+.step .when{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+.step h4{font-weight:500;font-size:18px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--muted);line-height:1.6;max-width:640px}
 
 /* pricing */
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tier{background:#fff;border:1px solid var(--cloud);border-radius:36px;padding:34px 32px;display:flex;flex-direction:column;position:relative}
-.tier.lead-tier{border:1.5px solid var(--obsidian)}
-.tier .t-badge{position:absolute;top:22px;right:22px;font-family:var(--mono);font-size:11px;color:#fff;background:var(--ember);border-radius:12px;padding:4px 10px;letter-spacing:.05em}
-.tier h3{font-family:var(--display);font-weight:600;font-size:19px;color:var(--obsidian)}
-.tier .t-for{font-size:13.5px;color:var(--fog);margin:8px 0 22px;min-height:38px}
-.tier .t-price{font-family:var(--display);font-weight:700;font-size:30px;color:var(--obsidian);margin-bottom:24px}
-.tier .t-price span{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--fog)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tier{background:#fff;border-radius:16px;padding:32px;display:flex;flex-direction:column;position:relative}
+.tier.main{border-left:4px solid var(--coral)}
+.tier .tb{position:absolute;top:24px;right:24px;font-size:11px;font-weight:700;letter-spacing:.1em;background:rgba(255,111,85,.12);color:var(--coral);border-radius:999px;padding:5px 12px}
+.tier h3{font-weight:700;font-size:20px}
+.tier .tf{font-size:14px;color:var(--muted);margin:6px 0 20px;min-height:42px;line-height:1.5}
+.tier .tp{font-weight:700;font-size:34px;letter-spacing:-.01em;margin-bottom:24px}
 .tier ul{list-style:none;flex:1;display:flex;flex-direction:column;gap:10px}
-.tier li{font-size:14px;color:var(--iron);line-height:1.45;padding-left:20px;position:relative}
-.tier li::before{content:"→";position:absolute;left:0;color:var(--ember);font-weight:700}
-.care-strip{margin-top:20px;background:var(--slate);color:#fff;border-radius:36px;padding:30px 36px;display:flex;gap:36px;align-items:center;flex-wrap:wrap}
-.care-strip h3{font-family:var(--display);font-weight:600;font-size:17px}
-.care-strip p{flex:1;min-width:280px;font-size:14px;color:var(--ash);line-height:1.5}
-.care-strip .cp{font-family:var(--display);font-weight:700;font-size:22px;white-space:nowrap}
-.econ{margin-top:28px;font-size:16px;color:var(--iron);max-width:720px}
-.econ b{color:var(--obsidian)}
+.tier li{font-size:14.5px;color:var(--ink);line-height:1.5;display:flex;gap:10px}
+.tier li::before{content:"";height:6px;width:6px;border-radius:999px;background:var(--greenDark);flex-shrink:0;margin-top:8px}
+.care{margin-top:24px;background:#fff;border-radius:16px;border-left:4px solid var(--violet);padding:28px 32px;display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.care h3{font-weight:700;font-size:18px}
+.care p{flex:1;min-width:280px;font-size:14.5px;color:var(--muted);line-height:1.55}
+.care .cp{font-weight:700;font-size:24px;white-space:nowrap}
+.care .cp small{font-size:13px;color:var(--muted);font-weight:400}
+.econ{margin-top:32px;font-size:16px;color:var(--muted);max-width:720px}
+.econ b{color:var(--ink)}
 
-/* honest */
-.honest-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.honest-card{background:var(--graphite);border-radius:36px;padding:44px;color:#fff}
-.honest-card h2{color:#fff;font-size:clamp(24px,2.6vw,32px)}
-.honest-card ul{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:16px}
-.honest-card li{font-size:15px;color:var(--mist);line-height:1.55;padding-left:24px;position:relative}
-.honest-card li::before{content:"—";position:absolute;left:0;color:var(--ember)}
-.honest-photo{border-radius:36px;overflow:hidden;min-height:420px}
-.honest-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);display:block}
+/* honest — ink card */
+.honest{background:var(--ink);border-radius:16px;padding:56px;color:var(--cream)}
+.honest .eyebrow{color:var(--blush)}
+.honest h2{color:var(--cream)}
+.honest ul{list-style:none;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+.honest li{font-size:15px;color:var(--blush);line-height:1.6;display:flex;gap:12px}
+.honest li::before{content:"";height:6px;width:6px;border-radius:999px;background:var(--coral);flex-shrink:0;margin-top:9px}
+.honest li b{color:#fff;font-weight:500}
 
-/* faq */
+/* faq — disclosure */
 .faq{max-width:860px}
-details{background:#fff;border:1px solid var(--cloud);border-radius:20px;padding:22px 28px;margin-bottom:12px}
-summary{font-family:var(--sans);font-weight:700;font-size:16px;color:var(--obsidian);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details{background:#fff;border-radius:16px;padding:22px 28px;margin-bottom:12px}
+summary{font-weight:500;font-size:17px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--display);font-weight:400;color:var(--ember);font-size:22px;flex-shrink:0;transition:.2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{font-size:14.5px;color:var(--steel);line-height:1.6;margin-top:14px;max-width:700px}
+summary::before{content:"▶";font-size:10px;color:var(--coral);flex-shrink:0;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details p{font-size:15px;color:var(--muted);line-height:1.65;margin-top:14px;padding-left:24px;max-width:680px}
 
-/* cta */
-.cta{padding:96px 0}
-.cta-card{background:var(--obsidian);border-radius:36px;padding:72px 56px;text-align:center;position:relative;overflow:hidden}
-.cta-card::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 120%,rgba(255,90,0,.28),transparent)}
-.cta-card>*{position:relative}
-.cta-card h2{color:#fff;margin:0 auto 16px;font-size:clamp(30px,4vw,52px)}
-.cta-card p{color:var(--ash);font-size:16px;max-width:520px;margin:0 auto 36px}
-.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.cta-mail{font-family:var(--mono);font-size:13px;color:var(--fog);margin-top:24px}
-.cta-mail a{color:var(--mist)}
+/* cta — coral editorial band */
+.cta-band{background:var(--coral);border-radius:16px;padding:64px 56px;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+.cta-band h2{color:#fff;margin-bottom:12px}
+.cta-band p{color:var(--ink);font-size:16px;max-width:480px}
+.cta-band .acts{display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-self:end}
+.pill-inkOnCoral{background:var(--ink);color:var(--cream);padding:14px 30px;font-size:16px;font-weight:700}
+.pill-inkOnCoral:hover{background:#fff;color:var(--ink)}
+.pill-ghostCoral{background:transparent;color:var(--ink);border:1px solid rgba(35,31,32,.35);padding:10px 22px}
+.pill-ghostCoral:hover{border-color:var(--ink)}
+.cta-band .mailnote{font-size:13px;color:var(--ink);opacity:.75}
 
 /* footer */
-footer{border-top:1px solid var(--cloud);padding:48px 0 40px;background:#fff}
+footer{border-top:1px solid var(--hairline);padding:48px 0 40px}
 .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
-.foot .fl{font-family:var(--display);font-weight:700;font-size:14px;color:var(--obsidian)}
-.foot .fc{font-size:13px;color:var(--fog);line-height:1.7}
-.foot a{color:var(--steel);text-decoration:none}
-.foot a:hover{color:var(--obsidian);text-decoration:underline}
-.foot-note{margin-top:36px;font-family:var(--mono);font-size:12px;color:var(--ash)}
+.foot img{height:20px}
+.foot .fc{font-size:13.5px;color:var(--muted);line-height:1.8}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--coral)}
+.foot-note{margin-top:32px;font-size:12px;color:var(--muted)}
 
 /* login modal */
-.modal{position:fixed;inset:0;background:rgba(9,9,11,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+.modal{position:fixed;inset:0;background:rgba(35,31,32,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
 .modal.open{display:flex}
-.modal-card{background:#fff;border-radius:36px;padding:48px;max-width:420px;width:100%}
-.modal-card h3{font-family:var(--display);font-weight:700;font-size:22px;color:var(--obsidian);margin-bottom:8px}
-.modal-card .ms{font-size:14px;color:var(--fog);margin-bottom:28px}
-.modal-card input{width:100%;font-family:var(--mono);font-size:18px;letter-spacing:.3em;text-align:center;padding:14px 16px;border:1.5px solid var(--mist);border-radius:14px;outline:none;margin-bottom:14px}
-.modal-card input:focus{border-color:var(--obsidian)}
-.modal-card .err{font-size:13px;color:var(--ember);min-height:18px;margin-bottom:8px}
-.modal-card .btn-dark{width:100%;justify-content:center;border-radius:14px;padding:14px}
-.modal-close{position:absolute;top:20px;right:26px;background:none;border:none;font-size:26px;color:var(--ash);cursor:pointer}
-.modal-card{position:relative}
+.modal-card{background:#fff;border-radius:16px;border-top:4px solid var(--coral);padding:48px;max-width:420px;width:100%;position:relative}
+.modal-card .eyebrow{margin-bottom:10px}
+.modal-card h3{font-weight:700;font-size:26px;margin-bottom:8px}
+.modal-card .ms{font-size:14.5px;color:var(--muted);margin-bottom:28px;line-height:1.55}
+.modal-card input{width:100%;font-family:var(--sans);font-size:20px;letter-spacing:.35em;text-align:center;padding:10px 0;border:0;border-bottom:1px solid var(--hairline);background:transparent;outline:none;margin-bottom:14px;transition:border-color .15s;color:var(--ink)}
+.modal-card input:focus{border-bottom-color:var(--coral)}
+.modal-card .err{font-size:13px;color:var(--coral);min-height:18px;margin-bottom:10px}
+.modal-card .pill-ink{width:100%;justify-content:center;padding:13px}
+.modal-close{position:absolute;top:18px;right:24px;background:none;border:none;font-size:24px;color:var(--muted);cursor:pointer}
+.modal-close:hover{color:var(--ink)}
 
 @media(max-width:960px){
-  .hero{padding:56px 0 40px}
-  .hero-row{grid-template-columns:1fr;gap:28px}
-  .cards3,.tiers,.honest-grid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .dark-block{padding:36px 28px}
-  .photo-band .ph{height:260px;border-radius:28px}
-  .nav-links{display:none}
-  .stats{gap:32px}
-  .cta-card{padding:48px 28px}
+  .wrap{padding:0 24px}
+  .hd{padding:14px 24px}
+  .hero{padding:64px 0 48px}
+  .hnav{display:none}
+  .stats{grid-template-columns:1fr 1fr;gap:28px}
+  .cards3,.tiers{grid-template-columns:1fr}
+  .step{grid-template-columns:44px 1fr;gap:16px}
+  .step .when{grid-column:2;padding-top:0}
+  .step h4,.step p{grid-column:2}
+  .step{grid-template-rows:auto auto}
+  .honest{padding:36px 28px}
+  .honest ul{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr;padding:44px 32px}
+  .cta-band .acts{justify-self:start}
 }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-in">
-    <a class="logo" href="#"><span class="dot"></span>DECK ENGINE</a>
-    <div class="nav-links">
+<header class="site">
+  <div class="hd">
+    <a class="brand" href="#">
+      <img src="/portal/assets/hosq-logo-black.svg" alt="hosq">
+      <span class="div"></span>
+      <span class="pname">deck engine</span>
+    </a>
+    <nav class="hnav">
       <a href="#system">Система</a>
       <a href="#program">Программа</a>
       <a href="#pricing">Цены</a>
       <a href="#faq">Вопросы</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="pill pill-white" href="mailto:kola.ootro@gmail.com?subject=Deck%20Engine%20%E2%80%94%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0">Написать</a>
+      <button class="pill pill-ink" onclick="openLogin()">Войти</button>
     </div>
-    <div class="nav-cta">
-      <a class="btn btn-ghost" href="mailto:kola.ootro@gmail.com?subject=Deck%20Engine%20%E2%80%94%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0">Написать</a>
-      <button class="btn btn-dark" onclick="openLogin()">Войти</button>
-    </div>
-  </div>
-</nav>
-
-<header class="hero wrap">
-  <span class="badge">Установка · 5–6 недель · Барселона / вся Европа</span>
-  <h1>Презентации студийного уровня.<br><span class="mute">Внутри. За час.</span></h1>
-  <div class="hero-row">
-    <p class="hero-copy"><b>Deck Engine — не курс и не подписка.</b> Это установка производственной системы в вашу организацию: извлечённый вручную визуальный язык, база знаний из ваших звонков и документов, навыки сторителлинга, закодированные в ИИ, — и ваши люди, обученные до измеримого результата.</p>
-    <div class="hero-act">
-      <a class="btn btn-ember" href="mailto:kola.ootro@gmail.com?subject=Deck%20Engine%20%E2%80%94%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%0A%0A%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%3A%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B9%20%D0%B2%20%D0%B3%D0%BE%D0%B4%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%3A%0A%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D1%8C%3A%0A">Начать с 30-минутного разговора</a>
-      <span class="sub">Честно скажем, окупится ли у вас система.</span>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="n">60′</div><div class="d">от брифа до готового дека — к 14-му дню</div></div>
-    <div class="stat"><div class="n">1–2</div><div class="d">презентации — и установка Team окупилась</div></div>
-    <div class="stat"><div class="n">6</div><div class="d">скилов кодируют бренд, сторителлинг и контроль качества</div></div>
-    <div class="stat"><div class="n">30</div><div class="d">дней сопровождения до измеримого «выпуска»</div></div>
   </div>
 </header>
 
-<div class="photo-band">
-  <img class="ph" src="https://picsum.photos/id/1043/1800/700" alt="Чёрно-белая фактура — рабочая среда культурной организации" loading="lazy">
-  <div class="ph-cap">КАЖДАЯ ПРЕЗЕНТАЦИЯ АГЕНТСТВУ — €3 000–8 000 И ДВЕ НЕДЕЛИ ОЖИДАНИЯ. МЫ ПЕРЕНОСИМ ПРОИЗВОДСТВО ВНУТРЬ.</div>
+<div class="hero wrap">
+  <div class="eyebrow">Установка · 5–6 недель · Барселона / вся Европа</div>
+  <h1 class="display">Презентации студийного уровня. <span class="c">Внутри.</span> За&nbsp;час.</h1>
+  <p class="hero-sub"><b>Deck Engine — не курс и не подписка.</b> Это установка производственной системы в вашу организацию: извлечённый вручную визуальный язык, база знаний из ваших звонков и документов, навыки сторителлинга, закодированные в ИИ, — и ваши люди, обученные до измеримого результата.</p>
+  <div class="hero-cta">
+    <a class="pill pill-coral" href="mailto:kola.ootro@gmail.com?subject=Deck%20Engine%20%E2%80%94%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%0A%0A%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%3A%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B9%20%D0%B2%20%D0%B3%D0%BE%D0%B4%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%3A%0A%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D1%8C%3A%0A">Начать с 30-минутного разговора</a>
+    <span class="hero-note">Честно скажем, окупится ли у вас система.</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">60<small>&nbsp;мин</small></div><div class="d">от брифа до готового дека — к 14-му дню</div></div>
+    <div class="stat"><div class="n">1–2</div><div class="d">презентации — и установка Team окупилась</div></div>
+    <div class="stat"><div class="n">6</div><div class="d">скилов кодируют бренд, сторителлинг и контроль качества</div></div>
+    <div class="stat"><div class="n">30<small>&nbsp;дней</small></div><div class="d">сопровождения до измеримого «выпуска»</div></div>
+  </div>
 </div>
 
 <section class="wrap" id="system">
-  <div class="kicker">Три опоры системы</div>
+  <div class="eyebrow">Три опоры системы</div>
   <h2>Что именно мы устанавливаем</h2>
-  <p class="lead">Система знает ваш бренд до шестнадцатеричного кода цвета, помнит фактуру из ваших звонков и собирает историю по законам сторителлинга. Ваши люди управляют ею на обычном языке.</p>
+  <p class="lead">Каждая презентация агентству — €3 000–8 000 и две недели ожидания. Мы переносим производство внутрь: система знает ваш бренд до шестнадцатеричного кода цвета и помнит фактуру из ваших звонков.</p>
   <div class="cards3">
-    <div class="cat-card">
-      <div class="cat-visual"><span class="tag">01 · БРЕНД</span>
-        <div class="mini-deck"><div class="bar"></div><div class="bar b2"></div><div class="bar b3"></div><div class="foot"><span class="chip"></span><span class="chip"></span></div></div>
-      </div>
-      <div class="cat-body"><h3>Экстракция визуального языка</h3><p>Вручную извлекаем бренд из сайта и старых презентаций: точные цвета, типографика, сетка, фирменные приёмы, тон текста. Больше никаких слайдов «примерно в вашем стиле» — только точно в нём.</p></div>
+    <div class="pillar">
+      <span class="circ">01</span>
+      <h3>Экстракция визуального языка</h3>
+      <p>Вручную извлекаем бренд из сайта и старых презентаций: точные цвета, типографика, сетка, фирменные приёмы, тон текста. Больше никаких слайдов «примерно в вашем стиле» — только точно в нём.</p>
     </div>
-    <div class="cat-card">
-      <div class="cat-visual"><span class="tag">02 · ЗНАНИЯ</span>
-        <div class="mini-deck r"><div class="bar b3"></div><div class="bar"></div><div class="bar b4"></div><div class="foot"><span class="chip"></span><span class="chip"></span></div></div>
-      </div>
-      <div class="cat-body"><h3>Датарум организации</h3><p>Транскрипты звонков и ключевые документы становятся базой знаний. Презентации собираются из вашей реальной фактуры — цифр, решений, цитат. С правилами приватности и гигиеной данных.</p></div>
+    <div class="pillar v">
+      <span class="circ">02</span>
+      <h3>Датарум организации</h3>
+      <p>Транскрипты звонков и ключевые документы становятся базой знаний. Презентации собираются из вашей реальной фактуры — цифр, решений, цитат. С правилами приватности и гигиеной данных.</p>
     </div>
-    <div class="cat-card">
-      <div class="cat-visual"><span class="tag">03 · РЕМЕСЛО</span>
-        <div class="mini-deck"><div class="bar b2"></div><div class="bar b3"></div><div class="bar"></div><div class="foot"><span class="chip"></span><span class="chip"></span></div></div>
-      </div>
-      <div class="cat-body"><h3>Скилы сторителлинга</h3><p>Шесть навыков-модулей: структура истории под аудиторию, один тезис на слайд, заголовки-утверждения, читабельность, контроль качества. Обновляются ежеквартально — под новые модели ИИ.</p></div>
+    <div class="pillar g">
+      <span class="circ">03</span>
+      <h3>Скилы сторителлинга</h3>
+      <p>Шесть навыков-модулей: структура истории под аудиторию, один тезис на слайд, заголовки-утверждения, читабельность, контроль качества. Обновляются ежеквартально — под новые модели ИИ.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="program">
-  <div class="dark-block">
-    <div class="kicker">Программа</div>
-    <h2>От первого письма до самостоятельной работы — 5–6 недель</h2>
-    <div class="steps">
-      <div class="stepd"><div class="num">НЕДЕЛЯ 0</div><h4>Подготовка без сюрпризов</h4><p><span class="arrow">→</span>Вы передаёте материалы — мы извлекаем бренд и собираем датарум. Команда ставит систему по видео и скрипту. Перед сессией — обязательная 15-минутная техпроверка один на один.</p></div>
-      <div class="stepd"><div class="num">СЕССИЯ 1 · 2 ЧАСА</div><h4>Ваш первый дек</h4><p><span class="arrow">→</span>Первое, что вы видите, — ваша презентация в вашем бренде появляется за минуты. Дальше каждый собирает такую же на своей машине. Учимся главной привычке: любая ошибка чинится одним сообщением.</p></div>
-      <div class="stepd"><div class="num">СЕССИЯ 2 · 90 МИН</div><h4>Ваш реальный дек</h4><p><span class="arrow">→</span>Через неделю каждый собирает презентацию, которая ему действительно нужна, — с реальным дедлайном. Теория — короткими вставками ровно в момент, когда нужна.</p></div>
-      <div class="stepd"><div class="num">ДНИ 1–30</div><h4>Дуга закрепления</h4><p><span class="arrow">→</span>Две домашние работы с разбором, еженедельное задание, два общих часа вопросов, чат. Критерий выпуска измерим: к 14-му дню — самостоятельный брендовый дек за час. К 30-му — второй.</p></div>
+  <div class="eyebrow">Программа</div>
+  <h2>От первого письма до самостоятельной работы — 5–6 недель</h2>
+  <p class="lead">Никакой живой установки софта на сессиях и никаких сюрпризов: к первой встрече у всех уже работающая система.</p>
+  <div class="program-card">
+    <div class="step">
+      <span class="circ">0</span>
+      <div class="when">Неделя 0</div>
+      <div>
+        <h4>Подготовка без сюрпризов</h4>
+        <p>Вы передаёте материалы — мы извлекаем бренд и собираем датарум. Команда ставит систему по видео и скрипту. Перед сессией — обязательная 15-минутная техпроверка один на один.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="circ">1</span>
+      <div class="when">Сессия 1 · 2 часа</div>
+      <div>
+        <h4>Ваш первый дек</h4>
+        <p>Первое, что вы видите, — ваша презентация в вашем бренде появляется за минуты. Дальше каждый собирает такую же на своей машине. Учимся главной привычке: любая ошибка чинится одним сообщением.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="circ">2</span>
+      <div class="when">Сессия 2 · 90 мин</div>
+      <div>
+        <h4>Ваш реальный дек</h4>
+        <p>Через неделю каждый собирает презентацию, которая ему действительно нужна, — с реальным дедлайном. Теория — короткими вставками ровно в момент, когда нужна.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="circ">3</span>
+      <div class="when">Дни 1–30</div>
+      <div>
+        <h4>Дуга закрепления</h4>
+        <p>Две домашние работы с разбором, еженедельное задание, два общих часа вопросов, чат. Критерий выпуска измерим: к 14-му дню — самостоятельный брендовый дек за час. К 30-му — второй.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="pricing">
-  <div class="kicker">Цены</div>
+  <div class="eyebrow">Цены</div>
   <h2>Три формата установки</h2>
+  <div class="lead"></div>
   <div class="tiers">
     <div class="tier">
       <h3>Solo / Studio</h3>
-      <div class="t-for">Фрилансер или студия из 1–2 человек</div>
-      <div class="t-price">€2 500–3 500</div>
+      <div class="tf">Фрилансер или студия из 1–2 человек</div>
+      <div class="tp">€2 500–3 500</div>
       <ul>
         <li>Экстракция бренда и тона</li>
         <li>Видеолекция + 2 часа живой настройки 1:1</li>
@@ -275,11 +289,11 @@ footer{border-top:1px solid var(--cloud);padding:48px 0 40px;background:#fff}
         <li>Чекпоинт на 30-й день</li>
       </ul>
     </div>
-    <div class="tier lead-tier">
-      <span class="t-badge">ОСНОВНОЙ</span>
+    <div class="tier main">
+      <span class="tb">Основной</span>
       <h3>Team</h3>
-      <div class="t-for">Организация до 8 человек, 2 оператора-«чемпиона»</div>
-      <div class="t-price">€7 000–9 000</div>
+      <div class="tf">Организация до 8 человек, 2 оператора-«чемпиона»</div>
+      <div class="tp">€7 000–9 000</div>
       <ul>
         <li>Полный интейк, включая датарум</li>
         <li>Лекция для всей команды, практикум для чемпионов</li>
@@ -290,8 +304,8 @@ footer{border-top:1px solid var(--cloud);padding:48px 0 40px;background:#fff}
     </div>
     <div class="tier">
       <h3>Organisation / Fund</h3>
-      <div class="t-for">Фонд с программами или портфелем грантополучателей</div>
-      <div class="t-price">€15 000–20 000</div>
+      <div class="tf">Фонд с программами или портфелем грантополучателей</div>
+      <div class="tp">€15 000–20 000</div>
       <ul>
         <li>Всё из Team</li>
         <li>2–3 кастомных скила: грант-заявки, борд-деки, годовые отчёты</li>
@@ -300,33 +314,31 @@ footer{border-top:1px solid var(--cloud);padding:48px 0 40px;background:#fff}
       </ul>
     </div>
   </div>
-  <div class="care-strip">
+  <div class="care">
     <h3>System Care</h3>
     <p>Годовое сопровождение: квартальные обновления скилов под новые модели, квартальный рефрешер, приоритетный чат. Первые 3 месяца включены в любой тариф. Продление — только после вашего письменного «да», автосписаний нет.</p>
-    <div class="cp">€1 500–3 000 / год</div>
+    <div class="cp">€1 500–3 000 <small>/ год</small></div>
   </div>
   <p class="econ">Арифметика простая: агентство берёт <b>€3 000–8 000 за одну презентацию</b>. Установка Team окупается первой-второй, всё дальнейшее производство — внутреннее.</p>
 </section>
 
 <section class="wrap">
-  <div class="honest-grid">
-    <div class="honest-card">
-      <div class="kicker" style="color:var(--ash)">Честно</div>
-      <h2>Чем Deck Engine не является</h2>
-      <ul>
-        <li>Это не «ИИ сделает всё сам». Системой управляет человек — мы его обучаем и сертифицируем.</li>
-        <li>Это не курс из YouTube. Инструменты можно выучить бесплатно; вы покупаете настроенную под вас систему, вкус и актуальность.</li>
-        <li>Мы не обещаем PowerPoint. Результат — HTML-слайды с точностью до пикселя и PDF для отправки. Правки вносятся просьбой, а не ручной вёрсткой.</li>
-        <li>Подписка на Claude оплачивается отдельно (от ~$100/мес на активного пользователя) — мы говорим об этом до договора, а не после.</li>
-      </ul>
-    </div>
-    <div class="honest-photo"><img src="https://picsum.photos/id/1074/900/900" alt="Чёрно-белая фактура" loading="lazy"></div>
+  <div class="honest">
+    <div class="eyebrow">Честно</div>
+    <h2>Чем Deck Engine не является</h2>
+    <ul>
+      <li><span>Это <b>не «ИИ сделает всё сам»</b>. Системой управляет человек — мы его обучаем и сертифицируем.</span></li>
+      <li><span>Это <b>не курс из YouTube</b>. Инструменты можно выучить бесплатно; вы покупаете настроенную под вас систему, вкус и актуальность.</span></li>
+      <li><span>Мы <b>не обещаем PowerPoint</b>. Результат — HTML-слайды с точностью до пикселя и PDF для отправки. Правки вносятся просьбой, а не ручной вёрсткой.</span></li>
+      <li><span>Подписка на Claude — <b>отдельно</b> (от ~$100/мес на активного пользователя). Мы говорим об этом до договора, а не после.</span></li>
+    </ul>
   </div>
 </section>
 
 <section class="wrap" id="faq">
-  <div class="kicker">Вопросы</div>
+  <div class="eyebrow">Вопросы</div>
   <h2>Что спрашивают до покупки</h2>
+  <div class="lead"></div>
   <div class="faq">
     <details>
       <summary>Мы совсем не технические люди. У нас получится?</summary>
@@ -355,23 +367,25 @@ footer{border-top:1px solid var(--cloud);padding:48px 0 40px;background:#fff}
   </div>
 </section>
 
-<section class="cta wrap" id="contact">
-  <div class="cta-card">
-    <h2>Начнём с 30-минутного разговора</h2>
-    <p>Расскажите, какие презентации вы делаете и что сейчас болит. Мы честно скажем, окупится ли у вас система — и какой формат подходит.</p>
-    <div class="cta-actions">
-      <a class="btn btn-ember" href="mailto:kola.ootro@gmail.com?subject=Deck%20Engine%20%E2%80%94%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%0A%0A%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%3A%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B9%20%D0%B2%20%D0%B3%D0%BE%D0%B4%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%3A%0A%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D1%8C%3A%0A">Написать Николаю</a>
-      <button class="btn btn-ghost" style="background:transparent;color:#fff;border-color:var(--steel)" onclick="openLogin()">Вход для клиентов</button>
+<section class="wrap" id="contact">
+  <div class="cta-band">
+    <div>
+      <h2>Начнём с 30-минутного разговора</h2>
+      <p>Расскажите, какие презентации вы делаете и что сейчас болит. Мы честно скажем, окупится ли у вас система — и какой формат подходит.</p>
     </div>
-    <div class="cta-mail">или просто письмо: <a href="mailto:kola.ootro@gmail.com">kola.ootro@gmail.com</a> — отвечаем в течение рабочего дня</div>
+    <div class="acts">
+      <a class="pill pill-inkOnCoral" href="mailto:kola.ootro@gmail.com?subject=Deck%20Engine%20%E2%80%94%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%0A%0A%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%3A%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B9%20%D0%B2%20%D0%B3%D0%BE%D0%B4%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%3A%0A%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D1%8C%3A%0A">Написать Николаю</a>
+      <button class="pill pill-ghostCoral" onclick="openLogin()">Вход для клиентов</button>
+      <span class="mailnote">kola.ootro@gmail.com · отвечаем в течение рабочего дня</span>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot">
     <div>
-      <div class="fl">DECK ENGINE</div>
-      <div class="fc" style="margin-top:10px">Производственная система брендовых презентаций<br>для культурных организаций</div>
+      <img src="/portal/assets/hosq-logo-black.svg" alt="hosq">
+      <div class="fc" style="margin-top:14px">deck engine — производственная система<br>брендовых презентаций для культурных организаций</div>
     </div>
     <div class="fc">
       <a href="#system">Система</a><br>
@@ -385,17 +399,18 @@ footer{border-top:1px solid var(--cloud);padding:48px 0 40px;background:#fff}
       <a href="#" onclick="openLogin();return false">Вход для клиентов →</a>
     </div>
   </div>
-  <div class="wrap foot-note">© 2026 DECK ENGINE · НИКОЛАЙ, HOSQ R&D · РАБОТАЕТ НА CLAUDE CODE (ANTHROPIC)</div>
+  <div class="wrap foot-note">© 2026 deck engine · hosq R&amp;D · работает на Claude Code (Anthropic)</div>
 </footer>
 
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-label="Вход в портал">
   <div class="modal-card">
     <button class="modal-close" onclick="closeLogin()" aria-label="Закрыть">×</button>
-    <h3>Вход в портал</h3>
+    <div class="eyebrow">deck engine · портал</div>
+    <h3>Вход для клиентов</h3>
     <div class="ms">Материалы программы, воркбук, гайды и инструменты — для клиентов Deck Engine.</div>
-    <input type="password" id="pw" placeholder="••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <input type="password" id="pw" placeholder="····" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
     <div class="err" id="loginErr"></div>
-    <button class="btn btn-dark" onclick="doLogin()">Войти</button>
+    <button class="pill pill-ink" onclick="doLogin()">Войти →</button>
   </div>
 </div>
 

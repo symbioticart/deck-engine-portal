@@ -3,98 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deck Engine — портал материалов</title>
+<title>deck engine — портал материалов</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <style>
+@font-face{font-family:'Cera Pro';src:url('/portal/fonts/CeraPro-Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Cera Pro';src:url('/portal/fonts/CeraPro-Medium.woff') format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Cera Pro';src:url('/portal/fonts/CeraPro-Bold.woff') format('woff');font-weight:700;font-display:swap}
 :root{
-  --obsidian:#09090b; --graphite:#18181b; --slate:#27272a; --iron:#3f3f46;
-  --steel:#52525b; --fog:#71717a; --ash:#a1a1aa; --mist:#d4d4d8;
-  --cloud:#ececee; --paper:#f4f4f5; --snow:#ffffff; --ember:#ff5a00;
-  --display:'Unbounded',sans-serif; --sans:'Manrope',sans-serif; --mono:'JetBrains Mono',monospace;
+  --coral:#FF6F55; --violet:#C47CF1; --green:#14B672; --greenDark:#0A7A4B;
+  --blue:#56A4CB; --ink:#231F20; --muted:#6B6566;
+  --hairline:#D9CFC3; --blush:#E8DCD4; --zebra:#FAF6F0; --cream:#EBE2D6;
+  --sans:'Cera Pro','DM Sans','Inter',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--paper);color:var(--graphite);font-family:var(--sans);font-size:15px;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+::selection{background:var(--coral);color:#fff}
 
 /* top bar */
-.topbar{background:#fff;border-bottom:1px solid var(--cloud);display:flex;align-items:center;gap:16px;padding:12px 20px;flex-shrink:0}
-.logo{font-family:var(--display);font-weight:700;font-size:13px;color:var(--obsidian);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.logo .dot{width:8px;height:8px;border-radius:2px;background:var(--ember)}
-.crumb{font-family:var(--mono);font-size:12px;color:var(--fog);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.crumb b{color:var(--obsidian);font-weight:500}
+.topbar{background:var(--cream);border-bottom:1px solid var(--hairline);display:flex;align-items:center;gap:16px;padding:12px 24px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.brand img{height:18px;display:block}
+.brand .div{width:1px;height:16px;background:var(--hairline)}
+.brand .pn{font-weight:700;font-size:14px;color:var(--ink)}
+.crumb{font-size:13px;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb b{color:var(--ink);font-weight:700}
 .tb-actions{display:flex;gap:8px;align-items:center}
-.btn{font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;border:none;border-radius:10000px;padding:8px 16px;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn-dark{background:var(--obsidian);color:#fff}
-.btn-dark:hover{background:var(--slate)}
-.btn-dark:disabled{background:var(--ash);cursor:default}
-.btn-ghost{background:#fff;color:var(--iron);border:1px solid var(--mist)}
-.btn-ghost:hover{border-color:var(--iron);color:var(--obsidian)}
-.btn-ember{background:var(--ember);color:#fff}
-.btn-ember:hover{background:#e64f00}
-.save-note{font-family:var(--mono);font-size:11px;color:var(--fog)}
-.save-note.ok{color:#16a34a}
-.save-note.bad{color:var(--ember)}
+.pill{font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;border:none;border-radius:999px;padding:8px 18px;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill-ink{background:var(--ink);color:var(--cream)}
+.pill-ink:hover{background:var(--coral);color:#fff}
+.pill-ink:disabled{background:var(--hairline);color:var(--muted);cursor:default}
+.pill-white{background:#fff;color:var(--ink);border:1px solid var(--hairline);padding:7px 17px}
+.pill-white:hover{border-color:var(--coral);color:var(--coral)}
+.save-note{display:none;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:6px 14px}
+.save-note.show{display:inline-flex}
+.save-note.ok{background:rgba(20,182,114,.12);border:1px solid rgba(10,122,75,.3);color:var(--greenDark)}
+.save-note.bad{background:rgba(255,111,85,.12);border:1px solid rgba(255,111,85,.4);color:var(--coral)}
+.save-note.busy{background:var(--zebra);border:1px solid var(--hairline);color:var(--muted)}
 
 /* layout */
 .main{flex:1;display:flex;min-height:0}
-aside{width:300px;flex-shrink:0;background:#fff;border-right:1px solid var(--cloud);display:flex;flex-direction:column;min-height:0}
-.search{padding:14px 14px 8px}
-.search input{width:100%;font-family:var(--sans);font-size:13px;padding:9px 14px;border:1px solid var(--mist);border-radius:12px;outline:none;background:var(--paper)}
-.search input:focus{border-color:var(--obsidian);background:#fff}
-.tree{flex:1;overflow-y:auto;padding:6px 10px 24px}
-.sec{margin-bottom:2px}
-.sec-h{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--fog);padding:12px 8px 5px;cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
-.sec-h .tw{transition:.15s;display:inline-block;font-size:9px}
+aside{width:300px;flex-shrink:0;background:#fff;border-right:1px solid var(--hairline);display:flex;flex-direction:column;min-height:0}
+.search{padding:18px 20px 6px}
+.search input{width:100%;font-family:var(--sans);font-size:14px;padding:8px 0;border:0;border-bottom:1px solid var(--hairline);background:transparent;outline:none;color:var(--ink);transition:border-color .15s}
+.search input:focus{border-bottom-color:var(--coral)}
+.search input::placeholder{color:var(--muted)}
+.tree{flex:1;overflow-y:auto;padding:8px 12px 32px}
+.sec{margin-bottom:4px}
+.sec-h{font-size:11px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);padding:16px 8px 6px;cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none}
+.sec-h .tw{transition:.15s;display:inline-block;font-size:8px;color:var(--coral)}
 .sec.closed .tw{transform:rotate(-90deg)}
 .sec.closed .sec-body{display:none}
-.node{display:block;font-size:13.5px;color:var(--iron);text-decoration:none;padding:6px 8px 6px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.node:hover{background:var(--paper);color:var(--obsidian)}
-.node.active{background:var(--obsidian);color:#fff}
-.node .ext{font-family:var(--mono);font-size:10px;color:var(--ash);margin-left:6px}
-.node.active .ext{color:var(--ash)}
-.dir-label{font-size:12.5px;font-weight:700;color:var(--steel);padding:8px 8px 2px 14px}
-.depth2{padding-left:26px}
+.node{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s}
+.node:hover{background:var(--zebra)}
+.node.active{background:var(--ink);color:var(--cream)}
+.node .ext{font-size:11px;color:var(--muted);margin-left:6px}
+.node.active .ext{color:var(--blush)}
+.dir-label{font-size:12px;font-weight:700;color:var(--muted);padding:10px 12px 2px}
+.depth2{padding-left:24px}
 
 /* content */
 .content{flex:1;overflow-y:auto;min-width:0}
-.doc{max-width:860px;margin:0 auto;padding:48px 40px 120px}
-.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:70%;gap:14px;color:var(--ash)}
-.placeholder .big{font-family:var(--display);font-weight:700;font-size:22px;color:var(--mist)}
+.doc{max-width:860px;margin:0 auto;padding:56px 48px 128px}
+.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:70%;gap:16px;text-align:center;padding:0 24px}
+.placeholder .big{font-weight:700;font-size:44px;line-height:1.1}
+.placeholder .big em{font-style:normal;color:var(--coral)}
+.placeholder p{color:var(--muted);font-size:15px;max-width:420px}
 
 /* rendered markdown */
-.md h1{font-family:var(--display);font-weight:700;font-size:32px;line-height:1.2;color:var(--obsidian);margin:0 0 20px}
-.md h2{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.3;color:var(--obsidian);margin:36px 0 14px}
-.md h3{font-family:var(--sans);font-weight:800;font-size:17px;color:var(--obsidian);margin:28px 0 10px}
-.md h4{font-family:var(--sans);font-weight:700;font-size:15px;color:var(--obsidian);margin:22px 0 8px}
-.md p{font-size:15px;line-height:1.65;color:var(--graphite);margin:0 0 14px;max-width:72ch}
+.file-meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;display:flex;gap:20px;flex-wrap:wrap}
+.file-meta .edit-flag{color:var(--coral);font-weight:700}
+.md h1{font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.01em;margin:0 0 24px}
+.md h2{font-weight:700;font-size:26px;line-height:1.25;margin:40px 0 14px}
+.md h3{font-weight:700;font-size:19px;margin:30px 0 10px}
+.md h4{font-weight:500;font-size:16px;margin:24px 0 8px}
+.md p{font-size:16px;line-height:1.6;margin:0 0 14px;max-width:70ch}
 .md ul,.md ol{margin:0 0 16px 22px;display:flex;flex-direction:column;gap:6px}
-.md li{font-size:15px;line-height:1.6;color:var(--graphite)}
-.md a{color:var(--obsidian);text-decoration:underline;text-decoration-color:var(--ember)}
-.md code{font-family:var(--mono);font-size:13px;background:var(--cloud);border-radius:6px;padding:2px 6px}
-.md pre{background:var(--graphite);color:#e4e4e7;border-radius:16px;padding:20px 22px;overflow-x:auto;margin:0 0 18px}
-.md pre code{background:none;color:inherit;padding:0;font-size:13px;line-height:1.6}
-.md blockquote{border-left:3px solid var(--ember);padding:4px 0 4px 18px;color:var(--steel);margin:0 0 16px}
-.md table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:13.5px}
-.md th{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--fog);text-align:left;padding:8px 12px;border-bottom:2px solid var(--mist)}
-.md td{padding:9px 12px;border-bottom:1px solid var(--cloud);vertical-align:top;line-height:1.5}
-.md hr{border:none;border-top:1px solid var(--mist);margin:28px 0}
+.md li{font-size:15.5px;line-height:1.6}
+.md a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
+.md a:hover{color:var(--coral)}
+.md code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:var(--zebra);border:1px solid var(--hairline);border-radius:6px;padding:1px 6px}
+.md pre{background:var(--ink);color:var(--cream);border-radius:16px;padding:22px 24px;overflow-x:auto;margin:0 0 18px}
+.md pre code{background:none;border:none;color:inherit;padding:0;font-size:13px;line-height:1.6}
+.md blockquote{border-left:4px solid var(--coral);padding:4px 0 4px 20px;color:var(--muted);margin:0 0 16px}
+.md table{border-collapse:collapse;margin:0 0 22px;width:100%;font-size:14px;background:#fff;border-radius:16px;overflow:hidden}
+.md th{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--hairline);background:var(--zebra)}
+.md td{padding:11px 14px;border-bottom:1px solid var(--zebra);vertical-align:top;line-height:1.55}
+.md tr:last-child td{border-bottom:none}
+.md hr{border:none;border-top:1px solid var(--hairline);margin:32px 0}
 .md img{max-width:100%;border-radius:16px}
 
 /* code view / editor */
-.codeview{font-family:var(--mono);font-size:13px;line-height:1.6;background:var(--graphite);color:#e4e4e7;border-radius:20px;padding:24px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
-#editor{width:100%;min-height:70vh;font-family:var(--mono);font-size:13.5px;line-height:1.65;padding:24px;border:1.5px solid var(--obsidian);border-radius:20px;outline:none;background:#fff;color:var(--graphite);resize:vertical;tab-size:2}
-.file-meta{font-family:var(--mono);font-size:11px;color:var(--ash);letter-spacing:.05em;margin-bottom:20px;display:flex;gap:16px;flex-wrap:wrap}
-iframe.preview{width:100%;height:75vh;border:1px solid var(--cloud);border-radius:20px;background:#fff}
+.codeview{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.65;background:var(--ink);color:var(--cream);border-radius:16px;padding:26px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+#editor{width:100%;min-height:70vh;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.65;padding:26px;border:1px solid var(--hairline);border-left:4px solid var(--coral);border-radius:16px;outline:none;background:#fff;color:var(--ink);resize:vertical;tab-size:2}
+#editor:focus{border-color:var(--coral)}
+iframe.preview{width:100%;height:75vh;border:1px solid var(--hairline);border-radius:16px;background:#fff}
 
 @media(max-width:900px){
   aside{position:fixed;left:0;top:53px;bottom:0;z-index:40;transform:translateX(-100%);transition:.2s}
-  aside.open{transform:none;box-shadow:24px 0 48px rgba(0,0,0,.12)}
+  aside.open{transform:none;border-right:1px solid var(--hairline)}
   .menu-btn{display:inline-flex!important}
-  .doc{padding:28px 18px 100px}
+  .doc{padding:32px 20px 100px}
+  .brand .pn{display:none}
 }
 .menu-btn{display:none}
 </style>
@@ -102,16 +114,20 @@ iframe.preview{width:100%;height:75vh;border:1px solid var(--cloud);border-radiu
 <body>
 
 <div class="topbar">
-  <button class="btn btn-ghost menu-btn" onclick="document.querySelector('aside').classList.toggle('open')">☰</button>
-  <a class="logo" href="/"><span class="dot"></span>DECK ENGINE · ПОРТАЛ</a>
+  <button class="pill pill-white menu-btn" onclick="document.querySelector('aside').classList.toggle('open')">☰</button>
+  <a class="brand" href="/">
+    <img src="/portal/assets/hosq-logo-black.svg" alt="hosq">
+    <span class="div"></span>
+    <span class="pn">deck engine · портал</span>
+  </a>
   <div class="crumb" id="crumb">выберите документ слева</div>
   <div class="tb-actions">
     <span class="save-note" id="saveNote"></span>
-    <button class="btn btn-ghost" id="previewBtn" style="display:none" onclick="openPreview()">Превью</button>
-    <button class="btn btn-dark" id="editBtn" style="display:none" onclick="startEdit()">Править</button>
-    <button class="btn btn-ember" id="saveBtn" style="display:none" onclick="saveFile()">Сохранить</button>
-    <button class="btn btn-ghost" id="cancelBtn" style="display:none" onclick="cancelEdit()">Отмена</button>
-    <button class="btn btn-ghost" onclick="logout()">Выйти</button>
+    <button class="pill pill-white" id="previewBtn" style="display:none" onclick="openPreview()">Превью ↗</button>
+    <button class="pill pill-ink" id="editBtn" style="display:none" onclick="startEdit()">Править</button>
+    <button class="pill pill-ink" id="saveBtn" style="display:none" onclick="saveFile()">Сохранить</button>
+    <button class="pill pill-white" id="cancelBtn" style="display:none" onclick="cancelEdit()">Отмена</button>
+    <button class="pill pill-white" onclick="logout()">Выйти</button>
   </div>
 </div>
 
@@ -122,8 +138,8 @@ iframe.preview{width:100%;height:75vh;border:1px solid var(--cloud);border-radiu
   </aside>
   <div class="content" id="content">
     <div class="placeholder">
-      <div class="big">Deck Engine</div>
-      <div>Выберите документ в списке слева. Любой файл можно открыть, прочитать и отредактировать.</div>
+      <div class="big">Привет, <em>Николай</em>.</div>
+      <p>Слева — все материалы Deck Engine. Любой файл можно открыть, прочитать и отредактировать: правки сохраняются и коммитятся в репозиторий.</p>
     </div>
   </div>
 </div>
@@ -220,7 +236,7 @@ async function openFile(p){
   document.getElementById('saveBtn').style.display='none';
   document.getElementById('cancelBtn').style.display='none';
   document.getElementById('previewBtn').style.display=p.endsWith('.html')?'':'none';
-  document.getElementById('saveNote').textContent='';
+  const note=document.getElementById('saveNote');note.className='save-note';note.textContent='';
   renderView(p,d.content);
   renderTree();
   document.getElementById('content').scrollTop=0;
@@ -240,7 +256,7 @@ function renderView(p,content){
 function startEdit(){
   editing=true;
   const c=document.getElementById('content');
-  c.innerHTML='<div class="doc"><div class="file-meta"><span>'+escapeHtml(current)+'</span><span style="color:var(--ember)">РЕЖИМ ПРАВКИ</span></div><textarea id="editor"></textarea></div>';
+  c.innerHTML='<div class="doc"><div class="file-meta"><span>'+escapeHtml(current)+'</span><span class="edit-flag">режим правки</span></div><textarea id="editor"></textarea></div>';
   document.getElementById('editor').value=origContent;
   document.getElementById('editBtn').style.display='none';
   document.getElementById('saveBtn').style.display='';
@@ -254,19 +270,19 @@ function cancelEdit(){
 async function saveFile(){
   const val=document.getElementById('editor').value;
   const note=document.getElementById('saveNote');
-  note.textContent='сохраняю…';note.className='save-note';
+  note.textContent='Сохраняю…';note.className='save-note show busy';
   const d=await api('/api/file',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:current,content:val})});
   if(d.ok){
     origContent=val;editing=false;
-    note.textContent=d.github&&d.github.synced?'сохранено · закоммичено в GitHub':'сохранено (локально)';
-    note.className='save-note ok';
+    note.textContent=d.github&&d.github.synced?'✓ Сохранено · GitHub':'✓ Сохранено (локально)';
+    note.className='save-note show ok';
     renderView(current,val);
     document.getElementById('editBtn').style.display='';
     document.getElementById('saveBtn').style.display='none';
     document.getElementById('cancelBtn').style.display='none';
     document.getElementById('previewBtn').style.display=current.endsWith('.html')?'':'none';
   }else{
-    note.textContent=d.error||'ошибка';note.className='save-note bad';
+    note.textContent=d.error||'Ошибка';note.className='save-note show bad';
   }
 }
 function openPreview(){window.open('/raw/'+encodeURIComponent(current),'_blank')}
