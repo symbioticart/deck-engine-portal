@@ -1,0 +1,12 @@
+{
+  "name": "deck-engine-portal",
+  "version": "1.0.0",
+  "description": "Deck Engine — лендинг и портал материалов",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
